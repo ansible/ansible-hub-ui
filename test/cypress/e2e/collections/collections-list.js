@@ -99,6 +99,35 @@ describe('Collections list Tests', () => {
       .should('have.length', 1);
   });
 
+  it('shows content counts from the collection version response', () => {
+    cy.intercept(
+      'GET',
+      `${apiPrefix}v3/plugin/ansible/search/collection-versions/**`,
+      (req) => {
+        req.continue((res) => {
+          res.body.data.forEach(({ collection_version }) => {
+            collection_version.contents = [];
+            collection_version.content_counts = {
+              module: 7,
+              role: 2,
+              plugin: 5,
+            };
+          });
+        });
+      },
+    ).as('collectionVersionsWithCounts');
+
+    cy.reload();
+    cy.wait('@collectionVersionsWithCounts');
+
+    cy.get('.hub-c-card-collection-container')
+      .first()
+      .find('.type-container')
+      .should('contain.text', '7 Modules')
+      .and('contain.text', '2 Roles')
+      .and('contain.text', '5 Plugins');
+  });
+
   it('filter', () => {
     cy.get('.hub-cards')
       .get('[aria-label="keywords"]:first')
