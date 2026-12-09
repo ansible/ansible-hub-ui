@@ -12,28 +12,21 @@ class Summary {
 }
 
 export function convertContentSummaryCounts({
-  contents: content,
+  content_counts,
   dependencies,
 }: CollectionVersionSearch['collection_version']): Summary {
+  const moduleCount = content_counts?.module ?? 0;
+  const roleCount = content_counts?.role ?? 0;
+  const pluginCount = content_counts?.plugin ?? 0;
   const summary: Summary = {
-    total_count: content.length,
+    total_count: moduleCount + roleCount + pluginCount,
     contents: {
-      module: 0,
-      role: 0,
-      plugin: 0,
+      module: moduleCount,
+      role: roleCount,
+      plugin: pluginCount,
       dependency: Object.keys(dependencies).length,
     },
   };
-
-  for (const c of content) {
-    if (c.content_type === 'role') {
-      summary.contents.role++;
-    } else if (c.content_type === 'module') {
-      summary.contents.module++;
-    } else {
-      summary.contents.plugin++;
-    }
-  }
 
   return summary;
 }

@@ -132,7 +132,7 @@ export const CollectionCard = ({
       </CardBody>
       <CardBody className='type-container'>
         {Object.keys(contentSummary.contents).map((k) =>
-          renderTypeCount(k, contentSummary.contents[k]),
+          renderTypeCount(k, contentSummary.contents[k])
         )}
       </CardBody>
       {footer && <CardFooter>{footer}</CardFooter>}

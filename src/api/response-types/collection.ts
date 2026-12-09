@@ -56,6 +56,7 @@ export class CollectionVersionDetail extends CollectionVersion {
 export class CollectionVersionSearch {
   collection_version: {
     contents: ContentSummaryType[];
+    content_counts?: ContentCountsType;
     dependencies: Record<string, string>;
     description: string;
     name: string;
@@ -197,6 +198,12 @@ export class ContentSummaryType {
   name: string;
   content_type: string;
   description: string;
+}
+
+export class ContentCountsType {
+  module: number;
+  role: number;
+  plugin: number;
 }
 
 export class CollectionDetailType {
