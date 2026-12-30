@@ -73,3 +73,19 @@ body,
     font-weight: var(--pf-v5-c-alert__title--FontWeight);
   }
 }
+
+// Layout used when the announcement banner is shown above the PatternFly
+// page: banner row sized to content, page fills the rest. Without the
+// wrapper, .pf-v5-c-page's 100vh height would overflow the viewport by the
+// height of the banner.
+.hub-page-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+
+  > .pf-v5-c-page {
+    grid-row: 2;
+    height: 100%;
+    max-height: 100%;
+  }
+}
