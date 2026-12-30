@@ -1,0 +1,18 @@
+// Announcement banner overrides for PatternFly's .pf-v5-c-banner (which is
+// white-space: nowrap with text-overflow: ellipsis). Two classes on the
+// selector so the overrides win regardless of CSS import order.
+.pf-v5-c-banner.hub-announcement-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-v5-global--spacer--sm);
+  white-space: normal;
+}
+
+.hub-announcement-banner__text {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.hub-announcement-banner__close {
+  flex: 0 0 auto;
+}

@@ -27,6 +27,7 @@ import {
   type UserType,
 } from 'src/api';
 import {
+  AnnouncementBanner,
   ExternalLink,
   HubAboutModal,
   LanguageSwitcher,
@@ -229,9 +230,12 @@ export const StandaloneLayout = ({
   );
 
   return (
-    <Page isManagedSidebar header={Header} sidebar={Sidebar}>
-      {children}
-      {aboutModalVisible && aboutModal}
-    </Page>
+    <div className='hub-page-layout'>
+      <AnnouncementBanner />
+      <Page isManagedSidebar header={Header} sidebar={Sidebar}>
+        {children}
+        {aboutModalVisible && aboutModal}
+      </Page>
+    </div>
   );
 };
